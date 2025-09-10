@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusCorp | Professional Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --dark-blue: #0f2a61;
+            --charcoal: #2d3748;
+            --light-charcoal: #4a5568;
+            --white: #ffffff;
+            --accent-red: #e11d48;
+            --accent-orange: #ea580c;
+            --accent-green: #059669;
+            --light-blue: #3b82f6;
+            --pale-blue: #dbeafe;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .animate-fade-in-left {
+            opacity: 0;
+            animation: fadeInLeft 0.8s ease forwards;
+        }
+        
+        .animate-fade-in-right {
+            opacity: 0;
+            animation: fadeInRight 0.8s ease forwards;
+        }
+        
+        .animate-fade-in-down {
+            opacity: 0;
+            animation: fadeInDown 0.8s ease forwards;
+        }
+        
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s ease infinite;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.5s ease forwards;
+        }
+        
+        .animation-delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .animation-delay-200 {
+            animation-delay: 0.2s;
+        }
+        
+        .animation-delay-300 {
+            animation-delay: 0.3s;
+        }
+        
+        .animation-delay-400 {
+            animation-delay: 0.4s;
+        }
+        
+        .animation-delay-500 {
+            animation-delay: 0.5s;
+        }
+        
+        .animation-delay-600 {
+            animation-delay: 0.6s;
+        }
+        
+        .animation-delay-700 {
+            animation-delay: 0.7s;
+        }
+        
+        .animation-delay-800 {
+            animation-delay: 0.8s;
+        }
+        
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .hover-color {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-color:hover {
+            color: var(--accent-red);
+        }
+        
+        /* Navigation styles */
+        .nav-scroll {
+            background-color: rgba(30, 58, 138, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--primary-blue);
+            z-index: 100;
+            transition: right 0.4s ease;
+            padding: 100px 30px 30px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .mobile-menu.open {
+            right: 0;
+        }
+        
+        .mobile-nav-item {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.4s ease;
+        }
+        
+        .mobile-menu.open .mobile-nav-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Hamburger icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 24px;
+            position: relative;
+            z-index: 101;
+        }
+        
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: white;
+            border-radius: 3px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: .25s ease-in-out;
+        }
+        
+        .hamburger span:nth-child(1) {
+            top: 0px;
+        }
+        
+        .hamburger span:nth-child(2) {
+            top: 10px;
+        }
+        
+        .hamburger span:nth-child(3) {
+            top: 20px;
+        }
+        
+        .hamburger.open span:nth-child(1) {
+            top: 10px;
+            transform: rotate(135deg);
+        }
+        
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            left: -60px;
+        }
+        
+        .hamburger.open span:nth-child(3) {
+            top: 10px;
+            transform: rotate(-135deg);
+        }
+        
+        /* Section spacing */
+        section {
+            padding: 6rem 0;
+        }
+        
+        /* Gradient backgrounds */
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+        }
+        
+        .gradient-bg-reverse {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+        }
+        
+        .accent-gradient {
+            background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-orange) 100%);
+        }
+        
+        /* Counter animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Animated underline */
+        .animated-underline {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+        
+        .animated-underline:hover::after {
+            width: 100%;
+        }
+        
+        /* Shimmer effect */
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        
+        /* Animated cards */
+        .animated-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .animated-card:hover {
+            border-left: 4px solid var(--accent-red);
+            transform: translateX(5px);
+        }
+        
+        /* Particle animation */
+        .particles-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+        
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Progress bar animation */
+        .progress-bar {
+            height: 6px;
+            background: var(--pale-blue);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-value {
+            height: 100%;
+            background: var(--accent-red);
+            border-radius: 3px;
+            animation: fillBar 1.5s ease-in-out forwards;
+        }
+        
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 py-4 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white animated-underline">Nexus<span class="text-red-400">Corp</span></a>
+            
+            <div class="desktop-nav hidden md:flex space-x-10">
+                <a href="#home" class="text-white hover:text-red-300 transition-colors animated-underline">Home</a>
+                <a href="#services" class="text-white hover:text-red-300 transition-colors animated-underline">Services</a>
+                <a href="#solutions" class="text-white hover:text-red-300 transition-colors animated-underline">Solutions</a>
+                <a href="#about" class="text-white hover:text-red-300 transition-colors animated-underline">About</a>
+                <a href="#contact" class="text-white hover:text-red-300 transition-colors animated-underline">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="bg-red-500 text-white px-4 py-2 md:px-6 md:py-2 rounded-lg hover:bg-red-600 transition-colors hover-lift animate-pulse-slow hidden md:block">Get Started</button>
+                
+                <button class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="flex flex-col space-y-8">
+            <a href="#home" class="text-white text-xl font-semibold mobile-nav-item" style="transition-delay: 0.1s">Home</a>
+            <a href="#services" class="text-white text-xl font-semibold mobile-nav-item" style="transition-delay: 0.2s">Services</a>
+            <a href="#solutions" class="text-white text-xl font-semibold mobile-nav-item" style="transition-delay: 0.3s">Solutions</a>
+            <a href="#about" class="text-white text-xl font-semibold mobile-nav-item" style="transition-delay: 0.4s">About</a>
+            <a href="#contact" class="text-white text-xl font-semibold mobile-nav-item" style="transition-delay: 0.5s">Contact</a>
+            <button class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition-colors w-full mt-4 mobile-nav-item" style="transition-delay: 0.6s">Get Started</button>
+        </div>
+    </div>
+    
+    <div class="menu-overlay" id="menu-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg pt-32 pb-20 particles-container">
+        <!-- Animated particles -->
+        <div id="particles"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 animate-fade-in-left">
+                    <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">Innovative Solutions for <span class="text-red-300 animated-underline">Modern Businesses</span></h1>
+                    <p class="text-gray-200 text-lg mb-8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                    <div class="flex space-x-4">
+                        <button class="bg-red-500 text-white px-8 py-3 rounded-lg hover:bg-red-600 transition-colors hover-lift glow">Explore Solutions</button>
+                        <button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-blue-900 transition-colors hover-lift">Learn More</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 mt-10 md:mt-0 animate-fade-in-right animation-delay-200">
+                    <div class="bg-white p-2 rounded-2xl shadow-2xl animate-float">
+                        <div class="bg-gray-800 rounded-xl overflow-hidden">
+                            <div class="bg-gray-700 py-3 px-4 flex space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div class="p-4">
+                                <div class="grid grid-cols-3 gap-4 mb-4">
+                                    <div class="bg-blue-100 p-4 rounded-lg hover-lift">
+                                        <div class="text-blue-500 text-2xl mb-2"><i class="fas fa-chart-line"></i></div>
+                                        <h3 class="font-semibold">Analytics</h3>
+                                    </div>
+                                    <div class="bg-blue-100 p-4 rounded-lg hover-lift">
+                                        <div class="text-blue-500 text-2xl mb-2"><i class="fas fa-cloud"></i></div>
+                                        <h3 class="font-semibold">Cloud</h3>
+                                    </div>
+                                    <div class="bg-blue-100 p-4 rounded-lg hover-lift">
+                                        <div class="text-blue-500 text-2xl mb-2"><i class="fas fa-shield-alt"></i></div>
+                                        <h3 class="font-semibold">Security</h3>
+                                    </div>
+                                </div>
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-700 p-4 rounded-lg text-white">
+                                    <h3 class="font-bold text-lg mb-2">Real-time Business Intelligence</h3>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our <span class="text-blue-600 animated-underline">Services</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift animated-card animate-fade-in-up animation-delay-100">
+                    <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-code"></i></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Software Development</h3>
+                    <p class="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                    <div class="mt-4">
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 85%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Client satisfaction: 85%</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift animated-card animate-fade-in-up animation-delay-200">
+                    <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Cloud Migration</h3>
+                    <p class="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                    <div class="mt-4">
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 92%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Client satisfaction: 92%</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift animated-card animate-fade-in-up animation-delay-300">
+                    <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Cybersecurity</h3>
+                    <p class="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                    <div class="mt-4">
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 96%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Client satisfaction: 96%</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift animated-card animate-fade-in-up animation-delay-400">
+                    <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-brain"></i></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">AI Solutions</h3>
+                    <p class="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                    <div class="mt-4">
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 78%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Client satisfaction: 78%</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift animated-card animate-fade-in-up animation-delay-500">
+                    <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-chart-pie"></i></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Data Analytics</h3>
+                    <p class="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                    <div class="mt-4">
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 90%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Client satisfaction: 90%</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl hover-lift animated-card animate-fade-in-up animation-delay-600">
+                    <div class="text-blue-600 text-3xl mb-4"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Mobile Applications</h3>
+                    <p class="text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                    <div class="mt-4">
+                        <div class="progress-bar">
+                            <div class="progress-value" style="width: 88%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Client satisfaction: 88%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="gradient-bg-reverse py-16 particles-container">
+        <!-- Animated particles -->
+        <div id="particles2"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Enterprise <span class="text-red-300 animated-underline">Solutions</span></h2>
+                <p class="text-blue-100 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in-left">
+                    <div class="bg-white p-6 rounded-2xl shadow-2xl hover-lift">
+                        <div class="flex mb-6">
+                            <div class="w-1/3 pr-2">
+                                <div class="bg-blue-100 p-4 rounded-lg text-center hover-lift">
+                                    <div class="text-blue-600 text-3xl mb-2"><i class="fas fa-server"></i></div>
+                                    <h4 class="font-semibold">Infrastructure</h4>
+                                </div>
+                            </div>
+                            <div class="w-1/3 px-2">
+                                <div class="bg-blue-100 p-4 rounded-lg text-center hover-lift">
+                                    <div class="text-blue-600 text-3xl mb-2"><i class="fas fa-database"></i></div>
+                                    <h4 class="font-semibold">Data Management</h4>
+                                </div>
+                            </div>
+                            <div class="w-1/3 pl-2">
+                                <div class="bg-blue-100 p-4 rounded-lg text-center hover-lift">
+                                    <div class="text-blue-600 text-3xl mb-2"><i class="fas fa-lock"></i></div>
+                                    <h4 class="font-semibold">Security</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-700 p-6 rounded-lg text-white glow">
+                            <h3 class="font-bold text-xl mb-3">Enterprise Resource Planning</h3>
+                            <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                            <button class="bg-white text-blue-700 px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors hover-lift">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-12 animate-fade-in-right animation-delay-200">
+                    <h3 class="text-2xl font-bold text-white mb-6">Why Choose Our Solutions?</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start animated-card">
+                            <div class="bg-red-500 p-3 rounded-full mr-4">
+                                <i class="fas fa-bolt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Enhanced Performance</h4>
+                                <p class="text-blue-100">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start animated-card">
+                            <div class="bg-red-500 p-3 rounded-full mr-4">
+                                <i class="fas fa-expand-arrows-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Scalability</h4>
+                                <p class="text-blue-100">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start animated-card">
+                            <div class="bg-red-500 p-3 rounded-full mr-4">
+                                <i class="fas fa-hand-holding-usd text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Cost Efficiency</h4>
+                                <p class="text-blue-100">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">About <span class="text-blue-600 animated-underline">NexusCorp</span></h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in-left">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl overflow-hidden shadow-2xl hover-lift">
+                        <div class="p-8 text-white">
+                            <h3 class="text-2xl font-bold mb-6">Our Mission</h3>
+                            <p class="mb-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center p-4 bg-blue-400 bg-opacity-20 rounded-lg hover-lift">
+                                    <h4 class="text-4xl font-bold mb-2 counter" data-target="10">0</h4>
+                                    <p>Years Experience</p>
+                                </div>
+                                <div class="text-center p-4 bg-blue-400 bg-opacity-20 rounded-lg hover-lift">
+                                    <h4 class="text-4xl font-bold mb-2 counter" data-target="500">0</h4>
+                                    <p>Clients Worldwide</p>
+                                </div>
+                                <div class="text-center p-4 bg-blue-400 bg-opacity-20 rounded-lg hover-lift">
+                                    <h4 class="text-4xl font-bold mb-2 counter" data-target="98">0</h4>
+                                    <p>Client Retention</p>
+                                </div>
+                                <div class="text-center p-4 bg-blue-400 bg-opacity-20 rounded-lg hover-lift">
+                                    <h4 class="text-4xl font-bold mb-2">24/7</h4>
+                                    <p>Support Available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-12 animate-fade-in-right animation-delay-200">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Story</h3>
+                    <p class="text-gray-600 mb-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <p class="text-gray-600 mb-8">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <div class="flex space-x-4">
+                        <div class="bg-blue-100 p-4 rounded-lg text-center flex-1 hover-lift animated-card">
+                            <div class="text-blue-600 text-2xl mb-2"><i class="fas fa-award"></i></div>
+                            <h4 class="font-semibold">Industry Awards</h4>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-lg text-center flex-1 hover-lift animated-card">
+                            <div class="text-blue-600 text-2xl mb-2"><i class="fas fa-users"></i></div>
+                            <h4 class="font-semibold">Expert Team</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="gradient-bg py-16 particles-container">
+        <!-- Animated particles -->
+        <div id="particles3"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Contact <span class="text-red-300 animated-underline">Us</span></h2>
+                <p class="text-blue-100 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in-left">
+                    <form class="bg-white p-8 rounded-2xl shadow-2xl hover-lift">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Get In Touch</h3>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="name">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="email">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="message">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full hover-lift">Send Message</button>
+                    </form>
+                </div>
+                <div class="md:w-1/2 md:pl-12 animate-fade-in-right animation-delay-200">
+                    <h3 class="text-2xl font-bold text-white mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start animated-card">
+                            <div class="bg-red-500 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Address</h4>
+                                <p class="text-blue-100">123 Business Avenue, Suite 500<br>San Francisco, CA 94107</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start animated-card">
+                            <div class="bg-red-500 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Phone</h4>
+                                <p class="text-blue-100">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start animated-card">
+                            <div class="bg-red-500 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Email</h4>
+                                <p class="text-blue-100">info@nexuscorp.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10">
+                        <h4 class="text-white font-semibold text-lg mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-blue-100 transition-colors hover-lift">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-blue-100 transition-colors hover-lift">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-blue-100 transition-colors hover-lift">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-blue-100 transition-colors hover-lift">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">NexusCorp</h4>
+                    <p class="text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Solutions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Software Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Cloud Migration</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Cybersecurity</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">AI Solutions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors animated-underline">Data Analytics</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l-lg focus:outline-none">
+                        <button type="submit" class="bg-red-500 px-4 py-2 rounded-r-lg hover:bg-red-600 transition-colors hover-lift">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 NexusCorp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scroll');
+            } else {
+                navbar.classList.remove('nav-scroll');
+            }
+        });
+
+        // Mobile menu functionality
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+        
+        function toggleMenu() {
+            hamburgerBtn.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+            menuOverlay.classList.toggle('open');
+            document.body.classList.toggle('no-scroll');
+        }
+        
+        hamburgerBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+        
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('animate-fade-in-up')) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                    if (entry.target.classList.contains('animate-fade-in-left')) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                    if (entry.target.classList.contains('animate-fade-in-right')) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                    if (entry.target.classList.contains('animate-fade-in-down')) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                    if (entry.target.classList.contains('animate-fade-in')) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements with animation classes
+        document.querySelectorAll('[class*="animate-"]').forEach(el => {
+            // Set initial state for all animated elements
+            if (el.classList.contains('animate-fade-in-up') || 
+                el.classList.contains('animate-fade-in-left') || 
+                el.classList.contains('animate-fade-in-right') ||
+                el.classList.contains('animate-fade-in-down') ||
+                el.classList.contains('animate-fade-in')) {
+                el.style.animationPlayState = 'paused';
+            }
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounter() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // The lower the slower
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounter(counter), 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // Start counter animation when in view
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Observe the about section to trigger counter
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) {
+            counterObserver.observe(aboutSection);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Create particles
+        function createParticles(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size, position and animation delay
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animation = `float ${duration}s ease-in-out infinite`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize particles
+        createParticles('particles', 30);
+        createParticles('particles2', 20);
+        createParticles('particles3', 25);
+
+        // Animated progress bars
+        const progressBars = document.querySelectorAll('.progress-value');
+        progressBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+                bar.style.width = width;
+            }, 500);
+        });
+    </script>
+</body>
+</html>
